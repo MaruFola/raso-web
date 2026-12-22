@@ -1,0 +1,22 @@
+name: Actualizar catálogo
+on:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/actualizar.mjs
+      - name: Guardar y publicar si hay novedades
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet datos && echo "Sin novedades" && exit 0
+          git config user.name "catalogo raso"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -am "Actualiza el catálogo"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
