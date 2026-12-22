@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raso. (propuesta de rediseño)</title>
+<meta name="description" content="Propuesta de rediseño para el sello discográfico raso.: todo su catálogo tejido en una tela que se arrastra, se busca y se escucha.">
+<!-- Quitar esta línea si el sello adopta el sitio -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='white'/><circle cx='5' cy='5' r='3'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a id="marca" href="#" aria-label="raso., volver a la tela">raso.</a>
+  <nav aria-label="Principal">
+    <a href="#" data-v="tela">Tela</a>
+    <a href="#lista" data-v="lista">Lista</a>
+    <a href="#artistas" data-v="artistas">Artistas</a>
+    <a href="#sello" data-v="sello">Sello</a>
+    <a href="https://raso.bandcamp.com/merch" target="_blank" rel="noopener">Tienda</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="oculto">raso., sello discográfico</h1>
+  <canvas id="tela" tabindex="0" role="application" aria-label="Tela con las tapas del catálogo. Muévete con las flechas y abre la tapa central con Enter. La misma información está en la vista Lista."></canvas>
+  <div id="rotulo" aria-hidden="true" hidden><b></b><span></span></div>
+  <p id="estado" role="status"><span></span><button type="button" hidden>Ver todo</button></p>
+  <p id="pista">Arrastra la tela. Toca una tapa.</p>
+  <section id="lista" class="vista" aria-label="Lista de lanzamientos" hidden></section>
+  <section id="artistas" class="vista" aria-label="Artistas" hidden>
+    <svg id="hilos" aria-hidden="true"></svg>
+    <p id="nombres"></p>
+  </section>
+  <section id="sello" class="vista" aria-label="El sello" hidden>
+    <div>
+      <p class="lema">Canciones y tal, desde Madrid.</p>
+      <p id="cifras"></p>
+      <ul>
+        <li><a href="https://instagram.com/rasoestudio" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://raso.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a></li>
+        <li><a href="https://soundcloud.com/rasoestudio" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://raso.bandcamp.com/contact?b=4211433729&amp;n=raso" target="_blank" rel="noopener">Escribir al sello</a></li>
+      </ul>
+      <p class="nota">Esto es una propuesta de rediseño, no el sitio oficial de raso. Las tapas y el audio se cargan desde Bandcamp y pertenecen a sus autores.</p>
+    </div>
+  </section>
+</main>
+
+<aside id="ficha" aria-label="Lanzamiento" hidden></aside>
+
+<footer>
+  <div id="repro" hidden><div></div><button type="button">Cerrar reproductor</button></div>
+  <form id="mandos" role="search">
+    <input id="buscar" type="search" placeholder="Busca artista o canción" aria-label="Buscar en el catálogo" autocomplete="off" enterkeyhint="search">
+    <div id="anios" role="group" aria-label="Filtrar por año"></div>
+    <button id="azar" type="button">Sorpréndeme</button>
+  </form>
+</footer>
+<noscript><p style="padding:7rem 1.5rem">Este sitio necesita JavaScript. El catálogo completo está en <a href="https://raso.bandcamp.com">raso.bandcamp.com</a>.</p></noscript>
+<script src="datos/catalogo.js"></script>
+<script src="tela.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

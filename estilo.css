@@ -1,0 +1,109 @@
+/* raso.: blanco, negro y nada más. El color lo ponen las tapas. */
+@font-face{font-family:"Nunito Sans";src:url(fuentes/nunito-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Nunito Sans";src:url(fuentes/nunito-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--n:#000;--b:#fff;--g:#666;--l:#e4e4e4;--alto:76px;--pie:84px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--b);color:var(--n);font:400 16px/1.45 "Nunito Sans","Avenir Next",Avenir,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+a{color:inherit;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #06f;outline-offset:2px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+header{height:var(--alto);flex:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 24px;position:relative;z-index:6}
+#marca{font-weight:900;font-size:46px;line-height:1;letter-spacing:-.035em;text-decoration:none;transform-origin:0 50%;padding-bottom:6px}
+nav{display:flex;gap:4px;font-weight:700;overflow-x:auto;scrollbar-width:none}
+nav a{padding:10px 14px;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+nav a[aria-current]{background:var(--n);color:var(--b);text-decoration:none}
+
+main{flex:1;position:relative;overflow:hidden}
+#tela{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#tela.arrastra{cursor:grabbing}#tela.sobre{cursor:pointer}
+#tela:focus-visible{outline-offset:-3px}
+#rotulo{position:absolute;left:0;top:0;pointer-events:none;background:var(--n);color:var(--b);padding:8px 12px 9px;max-width:300px;line-height:1.25;z-index:2}
+#rotulo b,#rotulo span{display:block}#rotulo b{font-weight:900}
+#estado{position:absolute;left:24px;bottom:20px;margin:0;display:flex;z-index:3;font-weight:700;max-width:calc(100% - 48px)}
+#estado span:not(:empty){background:var(--b);padding:11px 16px}
+#estado button{background:var(--n);color:var(--b);border:0;padding:11px 16px;font-weight:700;flex:none}
+#pista{position:absolute;left:0;right:0;bottom:20px;margin:0 auto;width:max-content;background:var(--b);padding:11px 16px;font-weight:700;pointer-events:none;transition:opacity .4s}
+#pista.fuera{opacity:0}
+
+.vista{position:absolute;inset:0;background:var(--b);overflow-y:auto;z-index:4}
+
+#lista{padding:8px 24px 60px}
+#lista h2{font-weight:900;font-size:clamp(56px,9vw,120px);letter-spacing:-.045em;line-height:1;margin:44px 0 14px}
+#lista h2:first-child{margin-top:12px}
+#lista button{display:grid;grid-template-columns:84px minmax(0,2fr) minmax(0,3fr);gap:16px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--l);padding:10px 0;content-visibility:auto;contain-intrinsic-size:auto 45px}
+#lista button b{font-weight:800}#lista time{color:var(--g)}
+#lista button:hover,#lista button:focus-visible{background:var(--n);color:var(--b);padding-inline:12px;margin-inline:-12px;width:calc(100% + 24px)}
+#lista button:hover time{color:inherit}
+#asoma{position:fixed;right:9vw;width:240px;height:240px;object-fit:cover;pointer-events:none;z-index:5;background:var(--l)}
+
+#nombres{position:relative;margin:0;padding:20px 24px 80px;line-height:1.02;letter-spacing:-.03em}
+#nombres a{display:inline-block;text-decoration:none;margin:0 .32em .1em 0;transition:color .15s}
+#nombres.tira a{color:#d2d2d2}#nombres.tira a.atado{color:var(--n)}
+#nombres.tira a.punta{background:var(--n);color:var(--b)}
+#hilos{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#hilos path{fill:none;stroke:#000;stroke-width:1.5}
+
+#sello>div{padding:5vh 24px 60px;max-width:1100px}
+#sello .lema{font-weight:900;font-size:clamp(48px,9vw,124px);line-height:.95;letter-spacing:-.045em;margin:0 0 40px;text-wrap:balance}
+#sello #cifras{font-size:22px;max-width:34em;margin:0 0 32px}
+#sello ul{list-style:none;padding:0;margin:0 0 48px;display:flex;flex-wrap:wrap;gap:8px}
+#sello li a{display:block;border:2px solid;padding:11px 18px;font-weight:800;text-decoration:none}
+#sello li a:hover{background:var(--n);color:var(--b)}
+.nota{color:var(--g);max-width:38em}
+
+#ficha{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--b);z-index:8;overflow-y:auto;overscroll-behavior:contain;animation:entra .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{transform:translateX(100%)}}
+#ficha .tapa{display:block;width:auto;height:min(46dvh,100vw,440px);max-width:100%;aspect-ratio:1;object-fit:cover;background:var(--l)}
+#ficha .cerrar{position:sticky;top:0;float:right;z-index:1;background:var(--n);color:var(--b);border:0;padding:12px 18px;font-weight:800;margin-bottom:-48px}
+#ficha .cuerpo{padding:22px 24px 120px;clear:both}
+#ficha h2{font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;overflow-wrap:anywhere;text-wrap:balance}
+#ficha .quien{font-size:19px;margin:0 0 4px}#ficha .quien a{font-weight:800}
+#ficha time{color:var(--g)}
+#ficha .acc{display:flex;gap:8px;margin:20px 0 34px}
+#ficha .acc>*{flex:1;text-align:center;border:2px solid var(--n);padding:12px 8px;font-weight:800;text-decoration:none;background:var(--b)}
+#ficha .acc>:first-child{background:var(--n);color:var(--b)}
+#ficha h3{font-size:19px;font-weight:900;margin:0 0 10px}
+#ficha .mas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:34px}
+#ficha .mas a{aspect-ratio:1;display:grid;place-items:center;background:var(--l);font-size:13px;line-height:1.15;text-align:center;overflow:hidden;text-decoration:none;position:relative}
+#ficha .mas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ficha .cruces{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:19px;margin:0}
+#ficha .cruces a{font-weight:700;padding:4px 0}
+
+footer{flex:none;background:var(--n);color:var(--b);position:relative;z-index:7}
+#mandos{display:grid;grid-template-columns:320px minmax(0,1fr) auto;align-items:stretch;height:var(--pie)}
+#buscar{background:none;border:0;padding:0 24px;font-weight:700;font-size:17px;border-radius:0;appearance:none}
+#buscar::placeholder{color:#b5b5b5;opacity:1}
+#buscar:focus-visible{outline-offset:-3px}
+#anios{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+#anios button{flex:1 0 46px;border:0;background:none;padding:10px 3px 9px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:14px;font-weight:700;line-height:1}
+#anios i{display:block;background:#767676;min-height:2px}
+#anios button:hover i{background:#fff}
+#anios button[aria-pressed=true]{background:#fff;color:#000}#anios button[aria-pressed=true] i{background:#000}
+#azar{border:0;background:var(--b);color:var(--n);font-weight:900;padding:0 28px;margin:10px}
+#azar:hover{background:#d9d9d9}
+#repro{display:flex;align-items:center;border-bottom:1px solid #444}
+#repro div{flex:1}#repro iframe{display:block;width:100%;height:42px;border:0}
+#repro button{background:none;border:0;padding:10px 24px;font-weight:700;font-size:14px;flex:none}
+
+@media(max-width:760px){
+  :root{--alto:104px;--pie:116px}
+  header{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:0 16px}
+  #marca{font-size:38px;align-self:flex-start}
+  nav{margin:0 -8px}nav a{padding:8px 9px;font-size:15px}
+  #mandos{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:56px 60px}
+  #buscar{padding:0 16px;font-size:16px}#azar{margin:8px;padding:0 14px}
+  #anios{grid-column:1/-1;grid-row:2;border-top:1px solid #444;padding:0 6px}
+  #estado{left:12px;bottom:12px}#pista{bottom:12px}
+  #lista{padding-inline:16px}
+  #lista button{grid-template-columns:minmax(0,1fr);gap:0}#lista button time{order:3;font-size:14px}
+  #ficha .tapa{height:min(36dvh,100vw)}
+  #asoma{display:none}#nombres{padding-inline:16px;line-height:1.35;letter-spacing:-.02em}#nombres a{padding:5px 0;margin-right:.5em}
+  #sello>div{padding-inline:16px}#repro button{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
