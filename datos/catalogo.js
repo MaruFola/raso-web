@@ -1,5 +1,6 @@
 // Generado por scripts/actualizar.mjs. Cada fila: [tipo+id, tapa, fecha, artistas, título, invitados, enlace]
 window.CATALOGO = [
+["a827487450",3709580224,"2026-12-23",["Baiuca","Júlia Colom"],"Amb Jo",[],"/album/baiuca-j-lia-colom-amb-jo"],
 ["a3046163120",1305842759,"2026-12-18",["RAFFFAEL","Agu Cbrn"],"MONTECARLO",[],"/album/rafffael-agu-cbrn-montecarlo"],
 ["a1605457068",2122142489,"2026-12-17",["USTED"],"Papanuel",[],"/album/usted-papanuel"],
 ["a3324761608",1632356494,"2026-12-11",["PANASOMA","Frikstailers","TIRAYA"],"Caçada",[],"/album/panasoma-frikstailers-tiraya-ca-ada"],
